@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柴田塾について | 柴田塾 - オンライン英語塾</title>
+    <meta name="description" content="柴田塾が大切にしている想いと、3つの強みをご案内します。部活と勉強を両立したい中高生に最適なオンライン英語塾です。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Page Header */
+        .page-header {
+            background-color: var(--color-bg-section);
+            padding: var(--space-xl) 0;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header p {
+            color: var(--color-text-muted);
+        }
+
+        /* About Layout */
+        .about-section {
+            padding: var(--space-xl) 0;
+        }
+
+        .about-philosophy {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+        }
+
+        .about-philosophy img {
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .about-text p {
+            margin-bottom: var(--space-sm);
+            color: var(--color-text-main);
+            font-size: 1.05rem;
+        }
+
+        /* Strengths */
+        .strengths {
+            background-color: var(--color-bg-section);
+            padding: var(--space-xl) 0;
+        }
+
+        .strength-list {
+            display: grid;
+            gap: var(--space-xl);
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .strength-item {
+            display: flex;
+            background: var(--color-bg-body);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow var(--transition-base), transform var(--transition-base);
+        }
+
+        .strength-item:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .strength-number {
+            background-color: var(--color-primary);
+            color: white;
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 100px;
+        }
+
+        .strength-content {
+            padding: var(--space-md) var(--space-lg);
+        }
+
+        .strength-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: var(--space-sm);
+            color: var(--color-primary);
+        }
+
+        .strength-content ul {
+            list-style: disc;
+            margin-left: var(--space-md);
+            color: var(--color-text-muted);
+        }
+
+        .strength-content ul li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* Target Audience */
+        .target-audience {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+            margin-top: var(--space-lg);
+        }
+
+        .target-card {
+            background-color: white;
+            border: 2px solid var(--color-secondary);
+            border-radius: var(--radius-md);
+            padding: var(--space-md);
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 768px) {
+            .about-philosophy {
+                grid-template-columns: 1fr;
+            }
+
+            .strength-item {
+                flex-direction: column;
+            }
+
+            .strength-number {
+                min-height: 80px;
+            }
+
+            .target-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="var(--color-primary)" />
+                    <path d="M2 17L12 22L22 17" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                    <path d="M2 12L12 17L22 12" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" />
+                </svg>
+                柴田塾
+            </a>
+            <button class="menu-toggle" aria-label="メニューを開く">
+                <span class="menu-icon"></span>
+            </button>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link active">柴田塾について</a>
+                <a href="courses.html" class="nav-link">コース・料金</a>
+                <a href="teacher.html" class="nav-link">先生紹介</a>
+                <a href="faq.html" class="nav-link">よくある質問</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">無料相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-in">
+        <div class="container">
+            <h1>柴田塾について</h1>
+            <p>About Shibata Juku</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Philosophy Section -->
+        <section class="about-section container">
+            <div class="about-philosophy fade-in">
+                <div class="about-text">
+                    <h2>忙しい毎日の中でも、<br>英語をあきらめてほしくない</h2>
+                    <p>部活や学校の行事、日々の課題。中高生の毎日は想像以上に忙しいものです。「時間がないから」「何から始めればいいかわからないから」と、英語を後回しにしてしまっていませんか？</p>
+                    <p>柴田塾は、そんな限られた時間の中で頑張る中高生が、<strong>無理なく学びを続けられる場所</strong>でありたいと考えています。</p>
+                    <p>現役の高校教師としての経験を活かし、つまずきやすいポイントを的確にサポート。「わからない」英語を少しずつ「わかる」英語へと変えていき、一人ひとりに自信をつけていけるような温かい指導を目指しています。
+                    </p>
+                </div>
+                <div class="about-image">
+                    <img src="images/online_study_scene.png" alt="自宅でリラックスしてオンライン学習に取り組む生徒" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Strengths Section -->
+        <section class="strengths">
+            <div class="container">
+                <h2 class="section-title fade-in">柴田塾 3つの強み</h2>
+
+                <div class="strength-list">
+                    <div class="strength-item fade-in">
+                        <div class="strength-number">1</div>
+                        <div class="strength-content">
+                            <h3>一人ひとりに合わせるから無理がない</h3>
+                            <p>みんな同じペースで進める集団塾とは違い、現在の学力や目標、部活の忙しさに合わせて学習を進めます。学校の進度にも柔軟に対応するため、無理なく継続することができます。</p>
+                            <ul class="mt-sm">
+                                <li>現在の学力と目標に合わせた指導</li>
+                                <li>部活のスケジュールを考慮した計画</li>
+                                <li>学校の授業進度のフォローアップ</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="strength-item fade-in" style="transition-delay: 0.1s;">
+                        <div class="strength-number">2</div>
+                        <div class="strength-content">
+                            <h3>学習計画があるから迷わない</h3>
+                            <p>「今日は何を勉強すればいいか」で迷う時間をなくします。定期テストや英検などの目標から逆算して、「今やるべきこと」を明確にし、日々の継続学習を後押しします。</p>
+                            <ul class="mt-sm">
+                                <li>目標から逆算した長期・短期計画の作成</li>
+                                <li>定期的な進捗確認によるモチベーション維持</li>
+                                <li>やるべきことが明確になる安心感</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="strength-item fade-in" style="transition-delay: 0.2s;">
+                        <div class="strength-number">3</div>
+                        <div class="strength-content">
+                            <h3>オンラインだから続けやすい</h3>
+                            <p>塾への往復や準備にかかる時間をカットできます。部活が終わった後の夜遅い時間からでも自宅で安心して学べるため、忙しい中高生にこそ最適な学習スタイルです。</p>
+                            <ul class="mt-sm">
+                                <li>送り迎えや移動時間が不要</li>
+                                <li>夜の時間帯を有効活用できる</li>
+                                <li>自宅の落ち着いた環境で受講可能</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Audience Section -->
+        <section class="container about-section">
+            <div class="target-audience fade-in">
+                <h2 class="section-title">こんな生徒に向いています</h2>
+
+                <div class="target-grid">
+                    <div class="target-card">
+                        🏫 部活と勉強を両立したい中高生
+                    </div>
+                    <div class="target-card">
+                        ✏️ 英語の勉強法がわからない中高生
+                    </div>
+                    <div class="target-card">
+                        🌱 自分に合ったペースで学びたい生徒
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="container fade-in">
+            <div class="cta-section">
+                <h2>まずはお気軽にご相談ください</h2>
+                <p>現在の学習状況や部活のスケジュールについて、お話をお聞かせください。<br>一人ひとりに最適な学習プランをご提案いたします。</p>
+                <div style="margin-top: 1.5rem;">
+                    <a href="contact.html" class="btn"
+                        style="background-color: white; color: var(--color-primary); padding: 1rem 3rem; font-size: 1.125rem;">無料相談はこちら</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <!-- (footer content omitted for brevity) -->
+            <div class="footer-inner">
+                <div>
+                    <h3 class="footer-title">柴田塾</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                        部活と勉強の両立に悩む中高生のためのオンライン英語塾。<br>
+                        現役高校教師が丁寧にサポートします。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="footer-title">メニュー</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="about.html">柴田塾について</a></li>
+                        <li><a href="courses.html">コース・料金</a></li>
+                        <li><a href="teacher.html">先生紹介</a></li>
+                        <li><a href="faq.html">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">無料相談・無料体験</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Shibata Juku. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

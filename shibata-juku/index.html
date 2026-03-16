@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>柴田塾 - 忙しい中高生のためのオンライン英語塾</title>
+    <meta name="description" content="部活と勉強の両立に悩む中高生へ。柴田塾は現役高校教師が教える、無理なく続けられるオンライン学習・英語塾です。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Top Page Specific Styles */
+        .hero {
+            position: relative;
+            padding: calc(var(--space-xl) * 1.5) 0 var(--space-xl);
+            background: linear-gradient(135deg, #f0f7ff 0%, #ffffff 100%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 80%;
+            height: 150%;
+            background: linear-gradient(135deg, rgba(224, 242, 254, 0.5) 0%, rgba(255, 255, 255, 0) 100%);
+            transform: rotate(-15deg);
+            z-index: 0;
+            border-radius: 30%;
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--space-xl);
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            line-height: 1.3;
+            margin-bottom: var(--space-md);
+            letter-spacing: -0.02em;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-lg);
+            line-height: 1.8;
+        }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-image img {
+            border-radius: var(--radius-lg);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            transition: transform 0.5s ease;
+        }
+
+        .hero-image img:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Features Section */
+        .features {
+            background-color: var(--color-bg-body);
+        }
+
+        .feature-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: var(--space-lg) var(--space-md);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .feature-icon {
+            width: 64px;
+            height: 64px;
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto var(--space-md);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .feature-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: var(--space-sm);
+        }
+
+        .feature-card p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: var(--space-md);
+            }
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7L12 12L22 7L12 2Z" fill="var(--color-primary)"/>
+                    <path d="M2 17L12 22L22 17" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M2 12L12 17L22 12" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                柴田塾
+            </a>
+            <button class="menu-toggle" aria-label="メニューを開く">
+                <span class="menu-icon"></span>
+            </button>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">柴田塾について</a>
+                <a href="courses.html" class="nav-link">コース・料金</a>
+                <a href="teacher.html" class="nav-link">先生紹介</a>
+                <a href="faq.html" class="nav-link">よくある質問</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">無料相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="container hero-inner">
+                <div class="hero-content fade-in">
+                    <h1>忙しい中高生でも、<br><span style="color: var(--color-primary-light);">英語は伸ばせる。</span></h1>
+                    <p>部活と勉強の両立に悩む中高生へ。<br>柴田塾は、オンラインで無理なく続けながら、英語力を着実に伸ばすための学習をサポートします。</p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <a href="contact.html" class="btn btn-primary btn-large">無料相談はこちら</a>
+                        <a href="about.html" class="btn btn-outline btn-large">柴田塾について</a>
+                    </div>
+                </div>
+                <div class="hero-image fade-in" style="transition-delay: 0.2s;">
+                    <img src="images/hero_image.png" alt="自宅でオンライン授業を受ける中高生" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <div class="container">
+                <h2 class="section-title fade-in">柴田塾 3つの特徴</h2>
+                
+                <div class="grid feature-grid mt-lg fade-in" style="transition-delay: 0.1s;">
+                    <!-- Feature 1 -->
+                    <div class="card feature-card">
+                        <div class="feature-icon">1</div>
+                        <h3>現役高校教師が指導</h3>
+                        <p>学校現場を熟知したプロが、定期テストから大学受験まで、ポイントを押さえた質の高い授業を提供します。</p>
+                    </div>
+
+                    <!-- Feature 2 -->
+                    <div class="card feature-card">
+                        <div class="feature-icon">2</div>
+                        <h3>わからないを「わかる」に</h3>
+                        <p>一方的な講義ではなく、対話を大切に。つまずいている原因を見つけ出し、根本的な理解へと導きます。</p>
+                    </div>
+
+                    <!-- Feature 3 -->
+                    <div class="card feature-card">
+                        <div class="feature-icon">3</div>
+                        <h3>部活と両立しやすい</h3>
+                        <p>完全オンラインで移動時間ゼロ。夜遅い時間など、一人ひとりのライフスタイルに合わせた柔軟なスケジュールが可能です。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="container fade-in">
+            <div class="cta-section">
+                <h2>まずはお気軽にご相談ください</h2>
+                <p>学習のお悩み、部活との両立についての不安など、何でもお聞かせください。<br>公式LINEからいつでも無料相談・体験授業のお申し込みが可能です。</p>
+                <a href="contact.html" class="btn" style="background-color: white; color: var(--color-primary); padding: 1rem 3rem; font-size: 1.125rem;">LINEで無料相談する</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h3 class="footer-title">柴田塾</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                        部活と勉強の両立に悩む中高生のためのオンライン英語塾。<br>
+                        現役高校教師が、あなたの目標に向けて丁寧にサポートします。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="footer-title">メニュー</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="about.html">柴田塾について</a></li>
+                        <li><a href="courses.html">コース・料金</a></li>
+                        <li><a href="teacher.html">先生紹介</a></li>
+                        <li><a href="faq.html">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">お問い合わせ・無料相談</a></li>
+                        <li><br><a href="contact.html" class="btn" style="background-color: #06C755; color: white; padding: 0.6rem 1.5rem; font-size: 0.95rem;">公式LINEを追加</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Shibata Juku. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

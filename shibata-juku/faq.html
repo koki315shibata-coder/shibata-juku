@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>よくある質問 | 柴田塾 - オンライン英語塾</title>
+    <meta name="description" content="柴田塾に関するよくある質問と回答を掲載しています。オンライン授業の進め方や部活との両立などについて。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background-color: var(--color-bg-section);
+            padding: var(--space-xl) 0;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header p {
+            color: var(--color-text-muted);
+        }
+
+        .faq-section {
+            padding: var(--space-xl) 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background-color: var(--color-bg-body);
+        }
+
+        .faq-question {
+            padding: 1.25rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-weight: 500;
+            color: var(--color-text-main);
+            background-color: var(--color-bg-section);
+            transition: background-color var(--transition-base);
+        }
+
+        .faq-question::before {
+            content: "Q.";
+            color: var(--color-primary);
+            font-weight: 700;
+            margin-right: 0.5rem;
+            font-size: 1.2rem;
+        }
+
+        .faq-question-text {
+            flex-grow: 1;
+        }
+
+        .faq-icon {
+            width: 24px;
+            height: 24px;
+            position: relative;
+            flex-shrink: 0;
+            transition: transform var(--transition-base);
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            background-color: var(--color-primary);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .faq-icon::before {
+            height: 2px;
+            width: 14px;
+        }
+
+        .faq-icon::after {
+            height: 14px;
+            width: 2px;
+            transition: transform var(--transition-base);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out;
+            background-color: var(--color-bg-body);
+        }
+
+        .faq-answer-inner {
+            padding: 1.25rem 1.5rem;
+            color: var(--color-text-main);
+            line-height: 1.8;
+            border-top: 1px solid var(--color-border);
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .faq-answer-inner::before {
+            content: "A.";
+            color: var(--color-accent);
+            font-weight: 700;
+            margin-right: 0.75rem;
+            font-size: 1.2rem;
+            margin-top: -2px;
+        }
+
+        .faq-answer-text {
+            flex-grow: 1;
+        }
+
+        /* Active State */
+        .faq-item.active .faq-question {
+            background-color: var(--color-secondary);
+            color: var(--color-primary);
+        }
+
+        .faq-item.active .faq-icon::after {
+            transform: translate(-50%, -50%) rotate(90deg);
+            opacity: 0;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            /* arbitrary large value for smooth transition */
+            transition: max-height 0.5s ease-in;
+        }
+
+        @media (max-width: 768px) {
+            .faq-question {
+                padding: 1rem;
+            }
+
+            .faq-answer-inner {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">柴田塾</a>
+            <button class="menu-toggle" aria-label="メニューを開く">
+                <span class="menu-icon"></span>
+            </button>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">柴田塾について</a>
+                <a href="courses.html" class="nav-link">コース・料金</a>
+                <a href="teacher.html" class="nav-link">先生紹介</a>
+                <a href="faq.html" class="nav-link active">よくある質問</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">無料相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-in">
+        <div class="container">
+            <h1>よくある質問</h1>
+            <p>Frequently Asked Questions</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="faq-section container">
+            <div class="faq-list fade-in">
+                <!-- FAQ 1 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">オンライン授業はどのように行いますか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                パソコンやタブレットを使用し、ZoomやGoogle
+                                Meetなどのビデオ通話ツールを用いて行います。画面共有機能を使い、解説を画面に映しながら進めるため、対面授業と変わらないわかりやすさでご受講いただけます。<br>事前の設定方法などは丁寧にご案内しますのでご安心ください。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">部活が忙しくても受講できますか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                もちろんです。柴田塾は部活との両立を目指す中高生を応援しています。<br>オンラインなので通塾の時間がかからず、夜遅い時間の指導も可能です。一人ひとりのスケジュールに合わせて柔軟に計画を立てますので、無理なく続けられます。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">英検対策には対応していますか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                はい、対応しております。目標とする級の合格から逆算して、単語、文法、長文読解、リスニング、そして二次試験の面接対策（スピーキング）まで、総合的にサポートします。<br>英検の受験時期に合わせて短期的な学習計画を立てることも可能です。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">定期テスト対策はできますか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                はい、対応可能です。学校の教科書や進度に合わせて、テスト前に範囲の総復習を行います。<br>出題されやすいポイントの解説や、学校のワークのわからない部分の質問対応など、テストの点数アップに直結する指導を行います。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 5 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">無料体験授業では何をしますか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                まずは事前のヒアリング（無料相談）で現在の学習状況やお悩みをお伺いします。その後、現在の理解度やご要望に合わせた上で、実際のオンライン授業を体験していただきます。<br>「学習計画コース」をご検討の場合は、学習計画の立て方の体験も可能です。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FAQ 6 -->
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span class="faq-question-text">どのコースを選べばよいですか？</span>
+                        <span class="faq-icon"></span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">
+                            <div class="faq-answer-text">
+                                お子様の「自分で勉強を進められるか」「どの程度解説が必要か」によって異なります。基礎からしっかり教わりたい場合は「個別指導コース」、勉強のやり方やペース管理が必要なら「学習計画コース」がおすすめです。<br>無料相談のヒアリングにて、最適なコースをご提案いたしますので、迷っている状態でもお気軽にお問い合わせください。
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center fade-in mt-lg">
+                <p style="margin-bottom: var(--space-md); color: var(--color-text-muted);">
+                    上記以外のご質問などがありましたら、LINEからお気軽にお問い合わせください。
+                </p>
+                <a href="contact.html" class="btn btn-outline">お問い合わせページへ</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h3 class="footer-title">柴田塾</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                        部活と勉強の両立に悩む中高生のためのオンライン英語塾。<br>
+                        現役高校教師が丁寧にサポートします。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="footer-title">メニュー</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="about.html">柴田塾について</a></li>
+                        <li><a href="courses.html">コース・料金</a></li>
+                        <li><a href="teacher.html">先生紹介</a></li>
+                        <li><a href="faq.html">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">無料相談・無料体験</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Shibata Juku. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

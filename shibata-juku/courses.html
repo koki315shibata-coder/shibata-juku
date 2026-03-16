@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>コース・料金 | 柴田塾 - オンライン英語塾</title>
+    <meta name="description" content="柴田塾のコースと料金のご案内。学習計画コース、個別指導コース、総合サポートコースをご用意しています。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background-color: var(--color-bg-section);
+            padding: var(--space-xl) 0;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header p {
+            color: var(--color-text-muted);
+        }
+
+        /* Courses Layout */
+        .courses-section {
+            padding: var(--space-xl) 0;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: var(--space-md);
+        }
+
+        .course-card {
+            border: 1px solid var(--color-border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card.recommended {
+            border: 2px solid var(--color-primary);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .course-badge {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background-color: var(--color-primary);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.3rem 1rem;
+            border-bottom-left-radius: var(--radius-md);
+        }
+
+        .course-header {
+            text-align: center;
+            padding-bottom: var(--space-md);
+            border-bottom: 1px solid var(--color-border);
+            margin-bottom: var(--space-md);
+        }
+
+        .course-title {
+            font-size: 1.5rem;
+            color: var(--color-primary);
+            margin-bottom: var(--space-xs);
+        }
+
+        .course-price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-text-main);
+        }
+
+        .course-price span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--color-text-muted);
+        }
+
+        .course-desc {
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+            line-height: 1.5;
+            margin-bottom: var(--space-md);
+            min-height: 45px;
+        }
+
+        .course-block {
+            margin-bottom: var(--space-md);
+            flex-grow: 1;
+        }
+
+        .course-block h4 {
+            font-size: 1rem;
+            color: var(--color-text-main);
+            margin-bottom: var(--space-xs);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-list {
+            margin-left: 1.5rem;
+            list-style: none;
+            padding: 0;
+        }
+
+        .course-list li {
+            position: relative;
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--color-text-muted);
+        }
+
+        .course-list li::before {
+            content: "✓";
+            position: absolute;
+            left: -1.5rem;
+            color: var(--color-primary-light);
+            font-weight: 700;
+        }
+
+        .course-target {
+            background-color: var(--color-bg-section);
+            padding: var(--space-sm);
+            border-radius: var(--radius-sm);
+            margin-bottom: var(--space-md);
+        }
+
+        .course-target li::before {
+            content: "•";
+            color: var(--color-accent);
+        }
+
+        /* Trial Section */
+        .trial-info {
+            background: linear-gradient(to right, #f8fafc, #e0f2fe);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+            text-align: center;
+            margin-top: var(--space-xl);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .trial-info h3 {
+            font-size: 1.75rem;
+            margin-bottom: var(--space-md);
+        }
+
+        .trial-features {
+            display: flex;
+            justify-content: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-lg);
+            flex-wrap: wrap;
+        }
+
+        .trial-feature-item {
+            font-weight: 500;
+            color: var(--color-primary);
+        }
+
+        @media (max-width: 900px) {
+            .course-grid {
+                grid-template-columns: 1fr;
+                gap: var(--space-lg);
+            }
+
+            .course-card.recommended {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">柴田塾</a>
+            <button class="menu-toggle" aria-label="メニューを開く">
+                <span class="menu-icon"></span>
+            </button>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">柴田塾について</a>
+                <a href="courses.html" class="nav-link active">コース・料金</a>
+                <a href="teacher.html" class="nav-link">先生紹介</a>
+                <a href="faq.html" class="nav-link">よくある質問</a>
+                <a href="contact.html" class="btn btn-primary" style="padding: 0.5rem 1.5rem;">無料相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-in">
+        <div class="container">
+            <h1>コース・料金</h1>
+            <p>Courses & Pricing</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="courses-section container">
+            <h2 class="section-title fade-in">一人ひとりに合わせた3つのコース</h2>
+            <p class="text-center fade-in" style="margin-bottom: var(--space-xl); color: var(--color-text-muted);">
+                現在の学習状況や部活の忙しさ、目的に合わせて最適なプランをお選びいただけます。
+            </p>
+
+            <div class="course-grid">
+                <!-- Course 1 -->
+                <div class="card course-card fade-in">
+                    <div class="course-header">
+                        <h3 class="course-title">学習計画コース</h3>
+                        <div class="course-price">10,000<span>円/月</span></div>
+                    </div>
+                    <p class="course-desc">忙しい毎日の中でも、迷わず学習を進めるためのコース。</p>
+
+                    <div class="course-block">
+                        <h4>向いている生徒</h4>
+                        <ul class="course-list course-target">
+                            <li>自分で勉強はできるけど計画が苦手な子</li>
+                            <li>部活で忙しくて管理してほしい子</li>
+                        </ul>
+                    </div>
+
+                    <div class="course-block">
+                        <h4>指導内容</h4>
+                        <ul class="course-list">
+                            <li>学習計画の作成</li>
+                            <li>週1回の面談</li>
+                            <li>1週間の進捗確認</li>
+                            <li>次の1週間の計画づくり</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Course 2 (Recommended) -->
+                <div class="card course-card recommended fade-in" style="transition-delay: 0.1s;">
+                    <div class="course-badge">おすすめ</div>
+                    <div class="course-header">
+                        <h3 class="course-title">個別指導コース</h3>
+                        <div class="course-price">20,000<span>円/月</span></div>
+                    </div>
+                    <p class="course-desc">わからない英語を一つずつ整理し、理解につなげるためのコース。</p>
+
+                    <div class="course-block">
+                        <h4>向いている生徒</h4>
+                        <ul class="course-list course-target">
+                            <li>英語の基礎をしっかり固めたい子</li>
+                            <li>一人では理解が進みにくい子</li>
+                        </ul>
+                    </div>
+
+                    <div class="course-block">
+                        <h4>指導内容</h4>
+                        <ul class="course-list">
+                            <li>週2回の個別授業</li>
+                            <li>わからないところの解説中心</li>
+                            <li>学校英語の復習と先取り</li>
+                            <li>生徒のニーズに合わせて内容調整</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Course 3 -->
+                <div class="card course-card fade-in" style="transition-delay: 0.2s;">
+                    <div class="course-header">
+                        <h3 class="course-title">総合サポートコース</h3>
+                        <div class="course-price">30,000<span>円/月</span></div>
+                    </div>
+                    <p class="course-desc">学習計画と個別指導の両方で、英語学習を総合的に支えるコース。</p>
+
+                    <div class="course-block">
+                        <h4>向いている生徒</h4>
+                        <ul class="course-list course-target">
+                            <li>部活と両立しながら結果を出したい子</li>
+                            <li>勉強の進め方から理解まで全部見てほしい子</li>
+                        </ul>
+                    </div>
+
+                    <div class="course-block">
+                        <h4>指導内容</h4>
+                        <ul class="course-list">
+                            <li>学習計画の作成</li>
+                            <li>週1回の面談</li>
+                            <li>週2回の個別授業</li>
+                            <li>テスト前の追加サポート</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Free Trial Info -->
+            <div class="trial-info fade-in">
+                <h3>無料相談・無料体験を実施中</h3>
+                <p style="margin-bottom: var(--space-md); color: var(--color-text-main);">
+                    まずは無料で実際の授業・学習計画を体験していただき、<br>
+                    ご納得いただいてからコースをご検討いただけます。
+                </p>
+
+                <div class="trial-features">
+                    <span class="trial-feature-item">✓ 全コース共通で体験可能</span>
+                    <span class="trial-feature-item">✓ 生徒の状況に合わせて個別に調整</span>
+                    <span class="trial-feature-item">✓ 保護者様のみの相談も大歓迎</span>
+                </div>
+
+                <a href="contact.html" class="btn btn-primary btn-large">公式LINEから申し込む</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h3 class="footer-title">柴田塾</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                        部活と勉強の両立に悩む中高生のためのオンライン英語塾。<br>
+                        現役高校教師が丁寧にサポートします。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="footer-title">メニュー</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="about.html">柴田塾について</a></li>
+                        <li><a href="courses.html">コース・料金</a></li>
+                        <li><a href="teacher.html">先生紹介</a></li>
+                        <li><a href="faq.html">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">無料相談・無料体験</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Shibata Juku. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>

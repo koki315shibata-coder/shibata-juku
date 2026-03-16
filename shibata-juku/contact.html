@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>お問い合わせ・無料相談 | 柴田塾 - オンライン英語塾</title>
+    <meta name="description" content="柴田塾への無料相談・無料体験授業のお申し込みは公式LINEより受け付けております。お悩みをお気軽にご相談ください。">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .page-header {
+            background-color: var(--color-bg-section);
+            padding: var(--space-xl) 0;
+            text-align: center;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .page-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: var(--space-xs);
+        }
+
+        .page-header p {
+            color: var(--color-text-muted);
+        }
+
+        .contact-section {
+            padding: var(--space-xl) 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .contact-lead {
+            text-align: center;
+            margin-bottom: var(--space-xl);
+        }
+
+        .contact-lead p {
+            font-size: 1.125rem;
+            line-height: 1.8;
+            color: var(--color-text-main);
+        }
+
+        /* LINE CTA Block */
+        .line-cta {
+            background-color: #ffffff;
+            border: 2px solid #06C755;
+            border-radius: var(--radius-lg);
+            padding: var(--space-xl) var(--space-md);
+            text-align: center;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: var(--space-xl);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .line-cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background-color: #06C755;
+        }
+
+        .line-cta h2 {
+            color: #1E293B;
+            margin-bottom: var(--space-sm);
+        }
+
+        .line-cta p {
+            color: var(--color-text-muted);
+            margin-bottom: var(--space-md);
+        }
+
+        .btn-line {
+            background-color: #06C755;
+            color: white;
+            padding: 1rem 3rem;
+            font-size: 1.25rem;
+            border-radius: var(--radius-full);
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 6px rgba(6, 199, 85, 0.2);
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .btn-line:hover {
+            background-color: #05b04b;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(6, 199, 85, 0.3);
+            color: white;
+        }
+
+        /* Flow Section */
+        .flow-section {
+            background-color: var(--color-bg-section);
+            border-radius: var(--radius-lg);
+            padding: var(--space-lg);
+        }
+
+        .flow-section h3 {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: var(--space-lg);
+            color: var(--color-primary);
+        }
+
+        .flow-list {
+            display: flex;
+            flex-direction: column;
+            gap: var(--space-md);
+            position: relative;
+        }
+
+        /* Arrow connecting flow items */
+        .flow-list::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            bottom: 40px;
+            left: 24px;
+            width: 2px;
+            background-color: var(--color-primary-light);
+            z-index: 0;
+        }
+
+        .flow-item {
+            display: flex;
+            gap: 1.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .flow-step {
+            width: 50px;
+            height: 50px;
+            background-color: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.25rem;
+            flex-shrink: 0;
+            border: 4px solid var(--color-bg-section);
+        }
+
+        .flow-content {
+            background-color: white;
+            padding: var(--space-md);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            flex-grow: 1;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .flow-content h4 {
+            color: var(--color-primary);
+            margin-bottom: 0.5rem;
+            font-size: 1.125rem;
+        }
+
+        .flow-content p {
+            color: var(--color-text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .flow-list::before {
+                left: 20px;
+            }
+
+            .flow-item {
+                gap: 1rem;
+            }
+
+            .flow-step {
+                width: 40px;
+                height: 40px;
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">柴田塾</a>
+            <button class="menu-toggle" aria-label="メニューを開く">
+                <span class="menu-icon"></span>
+            </button>
+            <nav class="nav">
+                <a href="index.html" class="nav-link">ホーム</a>
+                <a href="about.html" class="nav-link">柴田塾について</a>
+                <a href="courses.html" class="nav-link">コース・料金</a>
+                <a href="teacher.html" class="nav-link">先生紹介</a>
+                <a href="faq.html" class="nav-link">よくある質問</a>
+                <a href="contact.html" class="btn btn-primary active" style="padding: 0.5rem 1.5rem;">無料相談</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="page-header fade-in">
+        <div class="container">
+            <h1>まずはお気軽にご相談ください</h1>
+            <p>Contact</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <section class="contact-section container fade-in">
+            <div class="contact-lead">
+                <p>
+                    学習のお悩みや現在の状況をお聞きしながら、一人ひとりに合ったコースをご案内します。<br>
+                    無料相談・無料体験授業のお申し込みは、公式LINEより受け付けています。
+                </p>
+            </div>
+
+            <!-- LINE CTA Widget -->
+            <div class="line-cta fade-in" style="transition-delay: 0.1s;">
+                <h2>公式LINEで相談する</h2>
+                <p>24時間受付中。メッセージの内容は他の人からは見えませんのでご安心ください。<br>「無料相談希望」とメッセージをお送りください。</p>
+                <a href="#" class="btn-line">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M24 10.304c0-5.369-5.383-9.738-12-9.738-6.616 0-12 4.369-12 9.738 0 4.814 3.931 8.877 9.4 9.608.388.084.921.258 1.056.591.121.298.081.764.039 1.057l-.174 1.047c-.053.315-.246 1.2 1.054.654 1.301-.546 7.025-4.14 9.61-7.1 2.012-2.3 3.015-4.048 3.015-5.857z" />
+                    </svg>
+                    LINEで友だち追加
+                </a>
+            </div>
+
+            <!-- Flow Section -->
+            <div class="flow-section fade-in" style="transition-delay: 0.2s;">
+                <h3>ご相談・体験までの流れ</h3>
+
+                <div class="flow-list">
+                    <!-- Step 1 -->
+                    <div class="flow-item">
+                        <div class="flow-step">1</div>
+                        <div class="flow-content">
+                            <h4>公式LINEからお問い合わせ</h4>
+                            <p>上のボタンからLINEを友だち追加し、「無料相談希望」とメッセージを送信してください。保護者の方からのご相談も大歓迎です。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="flow-item">
+                        <div class="flow-step">2</div>
+                        <div class="flow-content">
+                            <h4>学習状況や目標を確認（無料相談）</h4>
+                            <p>現状の学習課題や、部活のスケジュール、今後の目標についてオンラインにてお伺いします。無理な勧誘は一切行いません。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="flow-item">
+                        <div class="flow-step">3</div>
+                        <div class="flow-content">
+                            <h4>無料体験授業</h4>
+                            <p>ヒアリング内容をもとに、お子様に合わせた体験授業を実施します。実際のオンライン授業の雰囲気や、学習計画の立て方を体感していただけます。</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flow-item">
+                        <div class="flow-step">4</div>
+                        <div class="flow-content">
+                            <h4>コースのご案内とご入塾</h4>
+                            <p>体験を通じてご納得いただけた場合のみ、最適なコースをご提案させていただきます。安心して学習をスタートできるようサポートします。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer mt-lg">
+        <div class="container">
+            <div class="footer-inner">
+                <div>
+                    <h3 class="footer-title">柴田塾</h3>
+                    <p style="color: rgba(255, 255, 255, 0.7); font-size: 0.95rem;">
+                        部活と勉強の両立に悩む中高生のためのオンライン英語塾。<br>
+                        現役高校教師が丁寧にサポートします。
+                    </p>
+                </div>
+                <div>
+                    <h3 class="footer-title">メニュー</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">ホーム</a></li>
+                        <li><a href="about.html">柴田塾について</a></li>
+                        <li><a href="courses.html">コース・料金</a></li>
+                        <li><a href="teacher.html">先生紹介</a></li>
+                        <li><a href="faq.html">よくある質問</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="footer-title">お問い合わせ</h3>
+                    <ul class="footer-links">
+                        <li><a href="contact.html">無料相談・無料体験</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                &copy; <span id="year">2026</span> Shibata Juku. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script>
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
